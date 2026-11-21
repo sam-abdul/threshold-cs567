@@ -2,6 +2,8 @@
 
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{adjustbox}
 
 %% Course checkpoint: no copyright block or ACM reference format needed yet.
 \setcopyright{none}
@@ -12,7 +14,7 @@
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
 
-\title{Knowing When to Interrupt: Threshold, a Proactive Agentic Tutor for CS1 Debugging}
+\title{Knowing When to Interrupt: PIVOT, a Proactive Agentic Tutor for CS1 Debugging}
 
 \author{Samuel Abdullahi Abeeb}
 \affiliation{%
@@ -26,7 +28,7 @@
 \renewcommand{\shortauthors}{Abdullahi Abeeb}
 
 \begin{abstract}
-Large language models (LLMs) can solve most introductory programming (CS1) exercises, so a growing set of tutors restrict what the model says, offering hints instead of solution code. These tutors still wait for the student to ask for help. Yet novices often seek help ineffectively, and deciding when a struggling learner should receive help is a long-standing problem known as the assistance dilemma. We present Threshold, an agentic tutor for novice Python programmers that monitors execution events, detects when a student is repeatedly failing on the same runtime error, and opens a Socratic dialogue without being asked. Threshold reads the student's code to decide when and where to intervene, but its responses are limited to questions and conceptual hints. We describe a within-subjects study with 16 participants that isolates the effect of initiative: participants debugged two matched tasks with the same Socratic agent, which either initiated help on its own (proactive condition) or waited for a help request (on-request control condition). The primary outcome is performance on an unassisted transfer task; secondary outcomes are time-to-fix and perceived workload.
+Large language models (LLMs) can solve most introductory programming (CS1) exercises, so a growing set of tutors restrict what the model says, offering hints instead of solution code. These tutors still wait for the student to ask for help. Yet novices often seek help ineffectively, and deciding when a struggling learner should receive help is a long-standing problem known as the assistance dilemma. We present PIVOT, an agentic tutor for novice Python programmers that monitors execution events, detects when a student is repeatedly failing on the same runtime error, and opens a Socratic dialogue without being asked. PIVOT reads the student's code to decide when and where to intervene, but its responses are limited to questions and conceptual hints. We ran a within-subjects pilot with six graduate students. Participants debugged two matched Python programs with the same Socratic agent, which either started help on its own (proactive condition) or waited for a help request (on-request control condition), and then fixed a similar program with the tutor turned off. The tutor started only 8 of its 108 messages, all for the four participants who stayed stuck on one error, and the two strongest participants received none. Transfer scores were the same after both conditions for every participant, and only one of the four participants who received unprompted help named the program in which it happened. A thematic analysis of the open-ended survey answers found that participants valued help that located the error, were split on whether a tutor should step in uninvited, and asked for help between a hint and code, such as pseudocode. These results will shape a planned study with 16 CS1 students.
 \end{abstract}
 
 \begin{CCSXML}
@@ -56,7 +58,7 @@ Code-generating models can produce correct solutions to many typical introductor
 
 These tutors share one design assumption: help begins when the student asks for it. Evidence suggests this assumption does not hold well for novices. When students used an LLM-powered assistant over a semester, most requests sought immediate help with assignments, and students often gave the tool minimal information about their problem~\cite{sheese2024patterns}. In a logic tutor, a policy that offered help proactively reduced help avoidance compared with a control condition~\cite{maniktala2020helpneed}. At the same time, not all struggle should be interrupted. Students who struggle with a problem before instruction can learn more deeply than students who are guided from the start~\cite{kapur2012variance}.
 
-This paper presents Threshold, an agentic tutor that decides for itself when to help. Threshold watches a novice's run history, detects when the same runtime error keeps recurring without progress, and responds with a Socratic question about the specific error and code region. It never writes code for the student. Threshold is a new system built from scratch; it builds on the design of Drona but shares no code or course materials with it. Our research question is whether system-initiated help improves novices' ability to debug on their own, compared with the same help offered on request. Section~\ref{sec:related} situates Threshold in prior work, Section~\ref{sec:system} describes the system, and Section~\ref{sec:method} presents the study methodology.
+This paper presents PIVOT, an agentic tutor that decides for itself when to help. PIVOT watches a novice's run history, detects when the same runtime error keeps recurring without progress, and responds with a Socratic question about the specific error and code region. It never writes code for the student. PIVOT is a new system built from scratch; it builds on the design of Drona but shares no code or course materials with it. Our research question is whether system-initiated help improves novices' ability to debug on their own, compared with the same help offered on request. Section~\ref{sec:related} situates PIVOT in prior work, Section~\ref{sec:system} describes the system, Section~\ref{sec:method} describes the pilot study, Section~\ref{sec:results} reports its results, and Section~\ref{sec:discussion} discusses what they mean for the full study.
 
 %% ==================================================================
 \section{Related Work}
@@ -71,22 +73,22 @@ Several systems restrict what the model will say. CodeHelp uses a pipeline of pr
 These evaluations differ in method, from classroom deployments~\cite{liffiton2023codehelp,kazemitabaar2024codeaid} to answer-quality benchmarks and surveys~\cite{feng2024courseassist,bassner2024iris}, and most measure usage or perception rather than learning. More importantly for this project, all four systems are reactive: the student decides when to ask. Sheese et al.'s finding that students often send low-information requests~\cite{sheese2024patterns} suggests that leaving initiative entirely to the novice limits what a guardrailed tutor can do.
 
 \subsection{The Drona Line of Work}
-Threshold builds on prior work in our group. Kurivella et al.\ tested ChatGPT-4 on all 11 labs of a CS1 course, with two researchers acting as proxy students. They then redesigned the labs with flowcharts, real-world scenarios, and diagrams, and found that flowcharts were the most effective at hindering AI-generated solutions, while ChatGPT-4 could still solve the scenario and diagram versions~\cite{kurivella2025designing}. Because no students were tested, the authors note that prompt counts alone cannot establish that the redesigned labs increase critical thinking. Deoraj et al.\ then built Drona, which uses retrieval over lab instructions to give hints and deliberately has no access to student code. Their work-in-progress study enrolled 20 students; preliminary findings from six participants suggest that guided AI can reduce cognitive load and increase persistence, especially for less experienced students, and that usage varied by experience level in ways that indicate a need for more adaptive feedback~\cite{deoraj2025guiding}. Most recently, three CS1 instructors evaluated Drona positively, noting that some students may become frustrated when the tool declines to give answers, and identified adaptive tutoring as future work~\cite{abdullahi2026instructors}. Threshold pursues that direction. It also relaxes one of Drona's constraints: to decide when to intervene, Threshold reads the student's code and error history, while still limiting its output to questions and hints.
+PIVOT builds on prior work in our group. Kurivella et al.\ tested ChatGPT-4 on all 11 labs of a CS1 course, with two researchers acting as proxy students. They then redesigned the labs with flowcharts, real-world scenarios, and diagrams, and found that flowcharts were the most effective at hindering AI-generated solutions, while ChatGPT-4 could still solve the scenario and diagram versions~\cite{kurivella2025designing}. Because no students were tested, the authors note that prompt counts alone cannot establish that the redesigned labs increase critical thinking. Deoraj et al.\ then built Drona, which uses retrieval over lab instructions to give hints and deliberately has no access to student code. Their work-in-progress study enrolled 20 students; preliminary findings from six participants suggest that guided AI can reduce cognitive load and increase persistence, especially for less experienced students, and that usage varied by experience level in ways that indicate a need for more adaptive feedback~\cite{deoraj2025guiding}. Most recently, three CS1 instructors evaluated Drona positively, noting that some students may become frustrated when the tool declines to give answers, and identified adaptive tutoring as future work~\cite{abdullahi2026instructors}. PIVOT pursues that direction. It also relaxes one of Drona's constraints: to decide when to intervene, PIVOT reads the student's code and error history, while still limiting its output to questions and hints.
 
 \subsection{Productive Failure and the Assistance Dilemma}
 Kapur's work on productive failure shows that struggle can be valuable. In a study with ninth-grade mathematics students learning variance, students who first tried to generate solutions without guidance, and then received instruction, significantly outperformed students taught directly on conceptual understanding and transfer, without losing procedural fluency~\cite{kapur2012variance}. Deciding when and whether to provide such support is a well-known challenge called the assistance dilemma~\cite{maniktala2020helpneed}. Maniktala et al.\ addressed it in a logic-proof tutor with a data-driven HelpNeed predictor that classifies problem-solving steps as productive or unproductive. In a controlled study, an adaptive policy that gave proactive hints based on this predictor produced lower help avoidance and better posttest performance than the control~\cite{maniktala2020helpneed}. In programming, Poitras et al.\ studied the assistance dilemma with LLM code generators in an introductory course and found that learners who were less proficient at reading and writing code were more likely to seek AI assistance~\cite{poitras2024assistance}. These studies establish that the timing of help matters and can be estimated from student behavior. Maniktala et al.'s predictor, however, relies on prior student data in a well-structured logic domain, and its hints come from that data. Whether a similar approach works when the help itself is generated by an LLM, for novice programmers fixing runtime errors, remains untested.
 
 \subsection{Detecting Struggle and Timing Feedback}
-Signals of struggle in programming have long been derived from logged activity. Jadud studied novices' edit--compile cycles and proposed the error quotient, which scores how often consecutive compilations end in the same error; he also noted that it could be computed live and suggested automatic mechanisms to help students break out of repetitive error cycles~\cite{jadud2006methods}. Jadud computed the error quotient from logs of Java compilation errors; Threshold applies the underlying idea, repeated failure on the same error, as an online trigger for Python runtime errors. Evidence on timing also supports acting while students are working. In a randomized controlled trial with more than 8,000 students in an online CS1 course, students who received style feedback in real time were five times more likely to view and engage with it than students who received it after a delay. Students who viewed the feedback were also more likely to make significant style-related edits, and over 79\% of those edits directly incorporated the feedback~\cite{woodrow2024style}. That feedback addressed code style rather than stuck students, so it shows the value of timely help but not how to decide when a struggling student needs it.
+Signals of struggle in programming have long been derived from logged activity. Jadud studied novices' edit--compile cycles and proposed the error quotient, which scores how often consecutive compilations end in the same error; he also noted that it could be computed live and suggested automatic mechanisms to help students break out of repetitive error cycles~\cite{jadud2006methods}. Jadud computed the error quotient from logs of Java compilation errors; PIVOT applies the underlying idea, repeated failure on the same error, as an online trigger for Python runtime errors. Evidence on timing also supports acting while students are working. In a randomized controlled trial with more than 8,000 students in an online CS1 course, students who received style feedback in real time were five times more likely to view and engage with it than students who received it after a delay. Students who viewed the feedback were also more likely to make significant style-related edits, and over 79\% of those edits directly incorporated the feedback~\cite{woodrow2024style}. That feedback addressed code style rather than stuck students, so it shows the value of timely help but not how to decide when a struggling student needs it.
 
 \subsection{Proactive AI Assistants for Programming}
-Proactive LLM assistants have recently appeared. Chen et al.\ built a chat-based programming assistant that uses the programmer's code and history to generate suggestions, including code implementations, and decides whether each suggestion is timely enough to show. A randomized study found significant benefits alongside nuances in how design choices affect use~\cite{chen2025needhelp}. That assistant targets productivity rather than learning, and supplying code is exactly what CS1 tutors are designed to avoid. SHARP is the closest system to Threshold. It pairs an adaptive hint scheduler, which infers an impasse when the time or the number of non-productive attempts since the last progress event exceeds a threshold, with a Socratic hint generator that avoids revealing code~\cite{wang2026sharp}. In a benchmark with an LLM acting as the student, SHARP achieved higher debugging success than baseline hinting strategies. In a pilot with 42 secondary-school students, students valued its agency-preserving hints, while about 15\% reported frustration with strictly indirect hints when they were severely stuck~\cite{wang2026sharp}. SHARP targets competitive programming, and its human pilot had no comparison condition. The Iris team has also announced plans to add proactive features that reach out to students when potential struggle is detected~\cite{tum2026iris}.
+Proactive LLM assistants have recently appeared. Chen et al.\ built a chat-based programming assistant that uses the programmer's code and history to generate suggestions, including code implementations, and decides whether each suggestion is timely enough to show. A randomized study found significant benefits alongside nuances in how design choices affect use~\cite{chen2025needhelp}. That assistant targets productivity rather than learning, and supplying code is exactly what CS1 tutors are designed to avoid. SHARP is the closest system to PIVOT. It pairs an adaptive hint scheduler, which infers an impasse when the time or the number of non-productive attempts since the last progress event exceeds a threshold, with a Socratic hint generator that avoids revealing code~\cite{wang2026sharp}. In a benchmark with an LLM acting as the student, SHARP achieved higher debugging success than baseline hinting strategies. In a pilot with 42 secondary-school students, students valued its agency-preserving hints, while about 15\% reported frustration with strictly indirect hints when they were severely stuck~\cite{wang2026sharp}. SHARP targets competitive programming, and its human pilot had no comparison condition. The Iris team has also announced plans to add proactive features that reach out to students when potential struggle is detected~\cite{tum2026iris}.
 
 \subsection{Positioning and Contribution}
 Table~\ref{tab:positioning} summarizes the closest systems. Guardrailed CS1 tutors withhold solution code but leave initiative to the student. Proactive assistants take initiative but either supply code~\cite{chen2025needhelp} or have not been compared against a request-only version of the same tutor~\cite{wang2026sharp}. Maniktala et al.\ compared proactive help with a control, but in a logic tutor with data-driven rather than LLM-generated hints~\cite{maniktala2020helpneed}.
 
 \begin{table*}[t]
-  \caption{Positioning of Threshold against closely related systems.}
+  \caption{Positioning of PIVOT against closely related systems.}
   \label{tab:positioning}
   \small
   \begin{tabularx}{\textwidth}{@{}llll>{\raggedright\arraybackslash}X@{}}
@@ -101,33 +103,33 @@ Table~\ref{tab:positioning} summarizes the closest systems. Guardrailed CS1 tuto
     HelpNeed policy~\cite{maniktala2020helpneed} & Logic proofs & System & No (data-driven hints) & Controlled study vs.\ control \\
     Chen et al.~\cite{chen2025needhelp} & Programming (productivity) & System & Yes & Randomized study of design variants \\
     SHARP~\cite{wang2026sharp} & Competitive programming & System & No & LLM-simulated students; 42-student pilot, no control \\
-    \textbf{Threshold} & \textbf{CS1 debugging} & \textbf{System} & \textbf{No} & \textbf{Within-subjects, 16 students; proactive vs.\ on-request control, same agent} \\
+    \textbf{PIVOT} & \textbf{CS1 debugging} & \textbf{System} & \textbf{No} & \textbf{Within-subjects pilot, 6 graduate students; proactive vs.\ on-request control, same agent} \\
     \bottomrule
   \end{tabularx}
 \end{table*}
 
 This work makes three contributions:
 \begin{enumerate}
-  \item \textbf{A proactive, guardrailed tutor for CS1 debugging.} Threshold combines the initiative of proactive assistants with the no-solution-code restraint of CS1 tutors, triggered by repeated runtime errors in novice Python programs.
-  \item \textbf{Observation separated from generation.} Unlike Drona, which withholds student code from the model~\cite{deoraj2025guiding}, Threshold reads code and error history to decide when and where to intervene, while its outputs remain limited to Socratic questions and conceptual hints.
-  \item \textbf{A controlled test of initiative.} The study holds the agent, prompts, model, and hints constant and varies only who starts the dialogue, with the on-request version of the same agent as the control. The primary outcome is an unassisted transfer task, which the trigger cannot influence directly.
+  \item \textbf{A proactive, guardrailed tutor for CS1 debugging.} PIVOT combines the initiative of proactive assistants with the no-solution-code restraint of CS1 tutors, triggered by repeated runtime errors in novice Python programs.
+  \item \textbf{Observation separated from generation.} Unlike Drona, which withholds student code from the model~\cite{deoraj2025guiding}, PIVOT reads code and error history to decide when and where to intervene, while its outputs remain limited to Socratic questions and conceptual hints.
+  \item \textbf{A controlled test of initiative.} The study holds the agent, prompts, model, and hints constant and varies only who starts the dialogue, with the on-request version of the same agent as the control. The primary outcome is an unassisted transfer task, which the trigger cannot influence directly. We report a six-participant pilot of this design.
 \end{enumerate}
 
 %% ==================================================================
-\section{The Threshold System}
+\section{The PIVOT System}
 \label{sec:system}
-Threshold is a browser-based environment with a task description and code editor on one side and an agent panel on the other. It addresses interface issues that instructors reported for Drona by using a single run control and keeping the task description visible without scrolling~\cite{abdullahi2026instructors}.
+PIVOT (Productive-failure Intervention Via On-time Tutoring) is a browser-based environment with the task description and code editor on one side and a tutor panel on the other. It addresses interface issues that instructors reported for Drona by using a single run control and keeping the task description visible without scrolling~\cite{abdullahi2026instructors}.
 
-\paragraph{Execution and logging.} Student code runs in the browser using Pyodide, a WebAssembly build of Python~\cite{pyodide}. Running Python on the client means every run, its output, and any exception (type, message, and line number) are observable to the application without a round trip to a server. Each event is written to Cloud Firestore with a pseudonymous participant ID and timestamp: editor snapshots (debounced), run events and their results, and all agent events (detector triggers, messages shown, dismissals, and help-button presses).
+\paragraph{Execution and logging.} Student code runs in the browser using Pyodide, a WebAssembly build of Python~\cite{pyodide}. Running Python on the client means every run, its output, and any exception (type, message, and line number) are observable to the application without a round trip to a server. After each run, a small test harness runs the program's checks, one per seeded bug, in the program's namespace. Each check runs on its own, so a crash in one function does not hide the result of another. Every event is sent to a local Node.js server on the study laptop, which appends it to one JSON Lines file per participant under a pseudonymous ID. The log records editor snapshots, runs with their output, exception, and check results, detector events, tutor messages, help-button presses, student replies, dismissals, and NASA-TLX responses.
 
-\paragraph{Struggle detector.} Threshold treats a student as \emph{thrashing} when the same exception type recurs at the same source line on three consecutive runs, or when the same unresolved exception persists for three minutes across at least two runs. These thresholds were tuned in pilot sessions and then fixed before data collection (Section~\ref{sec:tasks}). The detector applies the repeated-error idea behind Jadud's error quotient~\cite{jadud2006methods} online.
+\paragraph{Struggle detector.} PIVOT treats a student as \emph{thrashing} when the same exception type recurs at the same source line on three consecutive runs, or when the same unresolved exception persists for three minutes across at least two runs. All sessions reported here used these thresholds. The detector applies the repeated-error idea behind Jadud's error quotient~\cite{jadud2006methods} online. If the student has already asked the tutor about the current error, the detector's message is not sent, so the tutor does not start a second conversation about an error the student is already discussing. In the on-request condition and during transfer tasks, the detector runs silently and only logs when it would have fired.
 
-\paragraph{Socratic agent.} When the detector fires in the proactive condition, or when the student presses the help button in the on-request condition, a LangChain agent uses tool calls to retrieve the relevant code region, recent run history, and a summary of the program's abstract syntax tree. It then generates a single Socratic question or conceptual hint about the specific failure, for example: ``Your list has five elements. On the last pass through the loop, what value does \texttt{i} have, and is that a valid index?'' Following CodeHelp's approach~\cite{liffiton2023codehelp}, every response is checked for code, and any response containing code is regenerated. The proactive prompt appears in the agent panel immediately after the failed run that triggered it, and the student can dismiss it.
+\paragraph{Socratic agent.} When the detector fires in the proactive condition, or when the student presses the help button, a LangChain agent backed by OpenAI's GPT-5.5 model (low reasoning effort) uses three tools to read the relevant code region, the recent run history, and a summary of the program's structure taken from its abstract syntax tree. It then replies with a Socratic question or conceptual hint about the specific failure, in at most 700 characters. For example, after C01 hit the same \texttt{KeyError} repeatedly, PIVOT said: ``I noticed the KeyError happens when you access counts[item] before that key has been added. What should counts contain as you walk through the order, and how would you update it when you see an item for the first time?'' The student can reply, and the conversation continues in the panel. Every reply passes a two-stage output check before it is shown. Following CodeHelp's approach~\cite{liffiton2023codehelp}, the first stage rejects code that the student did not write; code the student wrote may be quoted back. The second stage, a separate model (GPT-5-mini), judges whether the reply describes the fix in words. A rejected reply is rewritten up to two times; if it still fails, PIVOT shows a prewritten Socratic question for that error type instead. A proactive message appears in the panel with its own style and can be dismissed.
 
 %% ==================================================================
 \section{Methodology}
 \label{sec:method}
-This section describes the study protocol in the past tense, as it will appear in the final report.\footnote{Data collection begins only after IRB approval. This section reports the planned protocol; participant demographics and results will be added once the study has been conducted.}
+We ran the study protocol as a pilot with six graduate students from our course in November 2026. This section describes what we did in that pilot. The full study with CS1 students, under an IRB protocol, has not yet been run (Section~\ref{sec:ethics}).
 
 \subsection{Research Questions and Hypotheses}
 \begin{description}
@@ -135,13 +137,13 @@ This section describes the study protocol in the past tense, as it will appear i
   \item[RQ2] Does system-initiated help change how quickly novices recover from errors and how much workload they perceive?
   \item[RQ3] How do novices experience being interrupted by a tutor while debugging?
 \end{description}
-We tested three hypotheses, each comparing the proactive condition with the on-request control condition:
+The study was designed to test three hypotheses, each comparing the proactive condition with the on-request control condition:
 \begin{description}
   \item[H1] After the proactive condition, participants fix more bugs on the unassisted transfer task, and fix them faster (RQ1).
   \item[H2] In the proactive condition, participants take less time from the first occurrence of an error to its resolution (RQ2).
   \item[H3] After the proactive condition, participants report lower frustration on the NASA-TLX~\cite{hart1988tlx} (RQ2).
 \end{description}
-RQ3 was exploratory and was addressed through post-session interviews.
+The pilot was too small to test these hypotheses, so we report descriptive results for each. RQ3 was exploratory, and in the pilot we addressed it through open-ended survey questions.
 
 \subsection{Study Design}
 \label{sec:design}
@@ -150,50 +152,174 @@ The study used a within-subjects design with one independent variable, \emph{ini
   \item \textbf{Proactive (treatment).} The agent opened the dialogue when the struggle detector fired. The help button also remained available.
   \item \textbf{On-request (control).} The agent responded only when the participant pressed the help button.
 \end{itemize}
-The on-request condition served as the control. It is not a no-AI baseline: it is the same agent, with the same prompts and guardrail, used the way existing guardrailed tutors are used, where help begins when the student asks~\cite{liffiton2023codehelp,deoraj2025guiding}. Everything else was identical across conditions: the model, model version, prompts, generation parameters, tools, and output guardrail. The two conditions therefore differed only in who initiated help, so any difference between them can be attributed to initiative rather than to the model, content, or hint quality. In the control condition the detector still ran, silently, and its output was logged only for the manipulation check. Because each participant completed both conditions, each participant served as their own control.
+The on-request condition served as the control. It is not a no-AI baseline: it is the same agent, with the same prompts and output check, used the way existing guardrailed tutors are used, where help begins when the student asks~\cite{liffiton2023codehelp,deoraj2025guiding}. Everything else was identical across conditions: the model, model version, prompts, generation settings, tools, and output check. The two conditions therefore differed only in who initiated help. In the control condition the detector still ran, silently, and its output was logged only for the manipulation check. Because each participant completed both conditions, each participant served as their own control.
 
-Each participant completed one task in each condition. We counterbalanced both the order of conditions and the pairing of tasks with conditions, giving four sequences: proactive first or control first, crossed with Task A first or Task B first. Participants were assigned to sequences in rotation, four per sequence.
+Each participant completed one program in each condition. We counterbalanced both the order of conditions and the pairing of programs with conditions, giving four sequences: (1)~Café proactive, then Library on-request; (2)~Library proactive, then Café on-request; (3)~Café on-request, then Library proactive; and (4)~Library on-request, then Café proactive. We intended to rotate participants through the four sequences. One session was started with sequence~2 instead of the planned sequence~3, so sequences~1 and~2 were each used twice and sequences~3 and~4 once each (Table~\ref{tab:outcomes}).
+
+The first session (C01) used an earlier version of the protocol in which the participant worked on one program only, the Café program with the proactive tutor, without a transfer task or the NASA-TLX. C01 then completed the same survey as the other participants. The other five participants (C02--C06) completed the full two-part protocol described below.
 
 \subsection{Participants}
-Sixteen undergraduate students took part, four in each counterbalancing sequence. Sixteen exceeds the course minimum of 12 participants for a repeated-measures design and allowed each of the four sequences to be filled equally. Participants were eligible if they were enrolled in, or had completed, Colorado State University's introductory Python programming course. Students who had served as teaching assistants for that course were excluded, because their experience would exceed that of the target population. Participants were recruited through department email lists and announcements in introductory programming courses, made with the instructors' permission. Participation was voluntary and had no effect on course grades; any compensation followed the approved IRB protocol. A background questionnaire recorded each participant's prior programming experience and prior use of AI coding tools.
+Six graduate students enrolled in our course took part (C01--C06). We invited classmates to volunteer, and participation had no effect on course grades. In the survey, one participant reported less than one year of Python experience, three reported one to two years, one reported three to five years, and one reported more than five years. Four said they used AI tools such as ChatGPT or Copilot sometimes when coding, and two said often. These participants were more experienced than the CS1 students the full study targets.
 
 \subsection{Tasks}
 \label{sec:tasks}
-We wrote two original debugging tasks, A and B, for this study; neither reused Drona materials or the course's labs. Each task was a short Python program of about 40--60 lines with a written specification and a small test suite. Each contained three seeded bugs from the same three runtime-error classes: an off-by-one loop bound that raised an \texttt{IndexError}, an incorrect dictionary access that raised a \texttt{KeyError}, and a string/integer mix-up that raised a \texttt{TypeError}. The two tasks used different cover stories but matched structure. Each task had a matching \emph{transfer item}: a shorter program with one bug from each of the same three classes, completed with the tutor turned off. Before data collection, pilot participants who were not part of the sample completed both tasks; their sessions were used to check that the tasks were comparable in difficulty and to fix the detector thresholds.
+We wrote two original debugging programs for this study; neither reused Drona materials or the course's labs. The \emph{Café order summary} program (Task~A) counts the drinks in an order, totals their prices, and builds a receipt line. The \emph{Library late fees} program (Task~B) counts borrowed items by type, totals the late fees, and builds a notice. Each program has 32 lines: three functions, each containing one seeded bug, and a main function that calls them. The bugs come from the same three runtime-error classes in both programs: an incorrect dictionary update that raises a \texttt{KeyError}, an off-by-one loop bound that raises an \texttt{IndexError}, and a string/integer mix-up that raises a \texttt{TypeError}. The two programs use different cover stories but the same structure. Each program has three checks, one per bug, shown to the participant after every run.
+
+Each program had a matching \emph{transfer task}, completed with the tutor turned off: \emph{Step counter} after the Café program and \emph{Plant watering} after the Library program. Each transfer program has 21 lines and one bug from each of the same three classes, with three checks. The time limits were 20 minutes for each program and 7 minutes for each transfer task. A timer showed the time left. When the limit passed, the timer displayed ``Time is up'' and the researcher ended the part; parts were not cut off automatically.
 
 \subsection{Procedure}
-Sessions were conducted one-on-one in a quiet room on a laptop running the Threshold environment in a web browser (Section~\ref{sec:system}); participants' code ran in the browser through Pyodide~\cite{pyodide}, and all events were logged to Cloud Firestore under a pseudonymous participant ID. Each session lasted about 80 minutes:
+Sessions were conducted one-on-one on the researcher's laptop, with PIVOT running in a web browser (Section~\ref{sec:system}).
 \begin{enumerate}
-  \item \textbf{Consent and background} (about 5 min). Participants gave informed consent and completed the background questionnaire.
-  \item \textbf{Tutorial} (about 5 min). A practice program introduced the editor, the run button, the help button, and proactive prompts.
-  \item \textbf{Block 1} (about 30 min). Participants worked on their first task under their first condition for up to 20 minutes, completed the NASA-TLX, and then worked on the matching transfer item with the tutor off for up to 7 minutes.
-  \item \textbf{Block 2} (about 30 min). The same sequence followed with the other task and the other condition.
-  \item \textbf{Interview} (about 10 min). A semi-structured interview, audio-recorded with consent, asked about each condition and about the experience of being interrupted.
+  \item \textbf{Consent and setup.} The researcher explained the study, and the participant gave verbal consent. The researcher entered the participant's pseudonymous ID and sequence.
+  \item \textbf{Part 1.} An introduction screen described the tutor for this part. In the proactive condition it said that the tutor ``may step in with a question if you seem stuck,'' and that the participant could also ask for a hint. In the on-request condition it asked the participant to press ``Ask for a hint'' whenever they wanted help. Both versions said that the tutor would never write code. The participant then debugged the first program with the tutor for up to 20 minutes and completed the NASA-TLX. Finally, they fixed the matching transfer program with the tutor turned off for up to 7 minutes.
+  \item \textbf{Part 2.} The same steps followed with the other program and the other condition.
+  \item \textbf{Survey.} The participant completed an anonymous Google Form on the researcher's laptop in a private browser window. The researcher filled in the participant ID and sequence; no names or email addresses were collected.
 \end{enumerate}
+For C02--C06, the time in PIVOT ranged from 15 to 50 minutes (median 39), not counting the survey; C01's one-program session took 24 minutes. C02--C06 completed the survey within six minutes of finishing the session, and C01 completed it 15 days later.
 
 \subsection{Measures}
 \begin{itemize}
-  \item \textbf{Primary outcomes.} (1) \emph{Transfer performance}: the number of the three transfer bugs fixed within the time limit (0--3), and the time taken to fix each one. (2) \emph{Final task correctness}: the proportion of tests passed at the end of each task. The transfer item was completed with the tutor turned off, so the detector could not affect it directly. Final task correctness reflects whether the assisted task was solved, not how often the participant was interrupted.
-  \item \textbf{Secondary outcomes.} (1) \emph{Time-to-fix}: for each seeded bug, the time from the first run that raised its error to the first run in which that error no longer occurred. (2) \emph{Workload}: raw NASA-TLX scores on its six subscales, with the frustration subscale as the focus of H3~\cite{hart1988tlx}.
-  \item \textbf{Manipulation check.} The number and duration of thrashing episodes per task, the number of proactive interventions shown, and the number of help-button presses. Thrashing episodes were expected to be shorter in the proactive condition; this measure confirms that the manipulation took effect, but is not evidence of learning.
-  \item \textbf{Process measures.} The dismissal rate of proactive prompts, and help-button use in each condition.
-  \item \textbf{Qualitative data.} Interview transcripts, addressing RQ3.
+  \item \textbf{Primary outcomes.} (1) \emph{Transfer performance}: the number of the three transfer checks passed at the end of the transfer task (0--3), and the time taken to fix each bug. (2) \emph{Final program correctness}: the number of the three checks passed at the end of each program. The transfer task was completed with the tutor turned off, so the detector could not affect it directly.
+  \item \textbf{Secondary outcomes.} (1) \emph{Time-to-fix}: for each seeded bug, the time from the first run that raised its error to the first run in which that error no longer occurred. (2) \emph{Workload}: raw NASA-TLX scores on its six subscales, from 0 to 100, with the frustration subscale as the focus of H3~\cite{hart1988tlx}.
+  \item \textbf{Manipulation check.} The number of times the detector fired, the number of proactive messages shown, the number of help-button presses, and the survey question asking whether, and in which program, the tutor had started talking without being asked.
+  \item \textbf{Process measures.} All tutor messages, grouped by who started them, student replies, dismissals of proactive messages, and replies that fell back to a prewritten question.
+  \item \textbf{Survey.} Python experience, use of AI coding tools, the tutor's helpfulness in each program (1--5), the manipulation-check question, and, for participants who answered yes, the timing of the proactive messages and whether they were helpful or distracting. All participants were asked which tutor style they would rather use and why, whether withholding the fix helped them learn or got in the way, how confident they felt fixing the programs without the tutor (1--5), and what they would change.
 \end{itemize}
 
 \subsection{Analysis}
-The study used a mixed-methods approach~\cite{creswell2017mixed}. For participant-level outcomes, we compared the two conditions within participants using Wilcoxon signed-rank tests, which suit small samples and do not assume normally distributed differences, and we report medians, interquartile ranges, and effect sizes ($r$). For bug-level outcomes (whether each bug was fixed, and time-to-fix), we fit mixed-effects models with condition as a fixed effect and a random intercept for participant. Before pooling, we checked for effects of condition order and task. Because of the sample size, we treat the study as exploratory and emphasize effect sizes over significance testing. Two coders analyzed interview transcripts thematically and resolved disagreements through discussion.
+\label{sec:analysis}
+The study used a mixed-methods approach~\cite{creswell2017mixed}. With five participants who completed both conditions, we did not run statistical tests. We report counts and medians for each condition and compare the two conditions within each participant. The planned Wilcoxon signed-rank tests and mixed-effects models are left for the full study. To check the logged scores, we re-ran the code of every logged run (334 runs) against the checks outside the app; every re-run score matched the logged score. For the manipulation check, we compared each participant's survey answer with the proactive messages recorded in their log.
+
+For RQ3, we analyzed the open-ended survey answers of all six participants with reflexive thematic analysis~\cite{braun2006thematic}. One researcher (the author) read all answers, assigned short codes to each idea, grouped related codes into candidate themes, reviewed the themes against the answers, and named them. We report how many participants contributed to each theme. Quotes are reproduced as written.
+
+\paragraph{Analysis still to do.} Four steps remain. (1)~A second researcher will review the codes and themes. (2)~We will code the 108 logged tutor messages and 67 student replies, to see what the tutor said when it stepped in and how participants responded. (3)~We will compute time-to-fix for each bug from the run logs (H2). (4)~The full study with 16 CS1 students will provide the sample for the planned statistical tests.
 
 \subsection{Threats to Validity}
 \begin{itemize}
-  \item \textbf{Carryover.} Participants who received proactive questions first may have learned to question themselves in the second block. Counterbalancing distributed this effect across conditions, and we tested for an order-by-condition interaction.
-  \item \textbf{Task equivalence.} The tasks were matched by design and checked in pilot sessions, and the task-to-condition pairing was counterbalanced.
-  \item \textbf{Sample size and setting.} With 16 participants in a lab setting, results are exploratory and may not reflect classroom use.
-  \item \textbf{LLM variability.} Model outputs can vary between runs. We fixed the model version and generation parameters and logged every prompt and response.
-  \item \textbf{Detector accuracy.} The detector may fire while a student is still making progress, or miss a student who is stuck. We examined logged episodes and interview data for both kinds of error.
+  \item \textbf{Participants.} The participants were graduate students with up to more than five years of Python experience, not CS1 novices, and they knew the researcher.
+  \item \textbf{Sample size and balance.} With five complete participants and unequal use of the four sequences, the results are descriptive and cannot separate condition from order or program.
+  \item \textbf{Weak manipulation.} The detector fired only when a participant stayed stuck on one error, and a fire was held back if the participant had already asked about that error, so two participants received no proactive message. For them, the two conditions were the same in practice (Section~\ref{sec:results}).
+  \item \textbf{Carryover.} Participants who received proactive questions first may have learned to question themselves in the second part. Counterbalancing was meant to distribute this effect, but the pilot was too small to test for it.
+  \item \textbf{Survey data.} The survey was short and answered right after the session, except by C01, who answered 15 days later. There was no interview to follow up on answers.
+  \item \textbf{Single coder.} One researcher coded the open-ended answers; a second review is still to be done.
+  \item \textbf{Time limits.} The time limits were enforced by the researcher rather than by the app, and two parts ran past their limit (C01's program and C02's Plant watering task).
+  \item \textbf{LLM variability.} Model outputs can vary between runs. We fixed the model version and settings, and logged every message.
 \end{itemize}
 
 \subsection{Ethics}
-The study protocol was submitted to the Colorado State University Institutional Review Board with Dr.\ Marcia Moraes as principal investigator, and no data were collected before approval. All participants gave informed consent and could withdraw at any time. Data were stored under pseudonymous IDs in an access-restricted database, and code snapshots were used only for this research, never for grading.
+\label{sec:ethics}
+The six sessions were a course pilot with classmates and were not reviewed by the Institutional Review Board. The researcher explained the purpose of the study, and each participant gave verbal consent and could stop at any time. No names or email addresses were collected. The logs are stored under pseudonymous IDs on the researcher's laptop, the survey answers are stored under the same IDs in the researcher's Google Forms account, and the data are used only for this course project. They will not be included in the results of the full study. The full study with CS1 students is a separate study that will be conducted under its own Colorado State University IRB protocol, with Dr.\ Marcia Moraes as principal investigator.
+
+%% ==================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Data Collected}
+All six participants completed the survey. C02--C06 completed both programs and both transfer tasks, and C01 completed one program (Section~\ref{sec:design}). The logs contain 11 debugging programs, 10 transfer tasks, 334 runs, 108 tutor messages, and 67 student replies. No data are missing from the pilot. The full study's 16 CS1 participants have not yet been recruited.
+
+\subsection{How Often the Tutor Spoke Up}
+Figure~\ref{fig:messages} shows every tutor message, split by who started it. The tutor started 8 of the 108 messages (7\%). These unprompted messages reached four of the six participants, all in their proactive program: C02 and C04 received three each, and C01 and C03 one each. The first one arrived between 108~s (C04) and 598~s (C03) into the program. Three of the eight messages addressed a seeded bug (the \texttt{KeyError} each time). The other five addressed errors that participants had introduced while editing, such as a syntax error and a misnamed variable, because the detector reacts to any repeated exception. Across the six proactive programs the detector fired 12 times. Four of those fires were not sent because the participant had already asked the tutor about that error (three for C02, one for C05).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig-tutor-messages}
+  \caption{Tutor messages in each program, split by who started them. Rows show each participant's program with the proactive tutor (``speaks up'') and with the on-request tutor, with the program name in parentheses. The column on the right gives the checks passed at the end of the program. C01 completed one program only.}
+  \Description{A horizontal bar chart with one bar per participant and program. Most bars are entirely student-started messages. Small unprompted segments appear only for C01 (1 of 10 messages), C02 (3 of 14), C03 (1 of 21), and C04 (3 of 3), all in the proactive program. C06's proactive program has no messages.}
+  \label{fig:messages}
+\end{figure}
+
+C05 and C06 received no unprompted message, for different reasons. C05 asked for help four times and replied to the tutor eight times in the Café program, so the one detector fire was held back. C06 fixed each error within one or two runs, never triggered the detector, and did not ask for help in that program. In the on-request programs, the silent detector would have fired 10 times (C02 four times, C05 three, C03 two, and C04 once), so participants got stuck in similar ways under both conditions. Most help was requested by the participants: they pressed the help button 19 times in the proactive programs and 15 times in the on-request programs. The output check replaced 5 of the 108 replies with a prewritten question, and participants dismissed one proactive message (C02).
+
+Participants did not reliably notice which messages the tutor had started (Table~\ref{tab:survey}). Of the four participants who received unprompted messages, only C01 named the right program. C02 and C04 named the other program, and C03 answered ``No.'' Both participants who received none (C05 and C06) correctly answered ``No.'' All three participants who answered ``Yes'' rated the timing as ``about right.''
+
+\subsection{Debugging Outcomes}
+Table~\ref{tab:outcomes} lists each participant's results. For the five participants who completed both conditions, the median number of checks passed at the end of the program was 1 of 3 with the proactive tutor and 0 of 3 with the on-request tutor (6 and 5 checks passed in total, of 15). Transfer scores were the same after both conditions for every participant (0, 0, 2, 3, and 3 of 3; median 2). The median NASA-TLX frustration score was 60 in both conditions. Frustration was lower in the proactive program for C02 and C06, higher for C03 and C04, and the same for C05. The median time spent on a program was 823~s with the proactive tutor and 797~s with the on-request tutor.
+
+Results followed the participant more than the condition. C06 passed every check, in both programs and both transfer tasks. C02 and C03 passed none in either condition, even though C03 exchanged 35 messages with the tutor across the two programs. With five participants, and with proactive messages reaching only three of them, these numbers do not test H1--H3. Their purpose in the pilot was to check that the protocol and the measures work.
+
+\begin{table*}[t]
+  \caption{Results for each participant. ``Prog.'' is the number of checks passed (of 3) at the end of the program, ``Time'' the time spent on it in seconds, ``Trans.'' the checks passed (of 3) on the following transfer task, and ``Frus.'' the NASA-TLX frustration score (0--100). C01 used an earlier one-program version of the protocol (Section~\ref{sec:design}).}
+  \label{tab:outcomes}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{@{}ll lrrrr lrrrr@{}}
+    \toprule
+    & & \multicolumn{5}{c}{Proactive tutor} & \multicolumn{5}{c}{On-request tutor} \\
+    \cmidrule(lr){3-7}\cmidrule(l){8-12}
+    ID & Seq. & Program & Prog. & Time & Trans. & Frus. & Program & Prog. & Time & Trans. & Frus. \\
+    \midrule
+    C01 & 1 & Café & 3 & 1442 & -- & -- & -- & -- & -- & -- & -- \\
+    C02 & 2 & Library & 0 & 1030 & 0 & 20 & Café & 0 & 1057 & 0 & 60 \\
+    C03 & 3 & Library & 0 & 823 & 0 & 95 & Café & 0 & 1186 & 0 & 90 \\
+    C04 & 4 & Café & 1 & 321 & 2 & 60 & Library & 0 & 669 & 2 & 40 \\
+    C05 & 1 & Café & 2 & 1156 & 3 & 65 & Library & 2 & 797 & 3 & 65 \\
+    C06 & 2 & Library & 3 & 175 & 3 & 5 & Café & 3 & 519 & 3 & 10 \\
+    \midrule
+    \multicolumn{3}{@{}l}{Median, C02--C06} & 1 & 823 & 2 & 60 & & 0 & 797 & 2 & 60 \\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table*}
+
+\subsection{Survey Ratings and Preferences}
+Table~\ref{tab:survey} summarizes the closed survey questions. Most participants gave the tutor the same helpfulness rating in both programs (C02 rated both 4, C03 and C04 both 2, and C05 both 4). C06 rated the Library program, where the tutor never spoke and C06 did not ask for help, 1, and the Café program 3. We excluded C01's Library rating because C01 did not work on that program; C01 rated the Café program 1. Three participants preferred a tutor that speaks up on its own (C03, C04, and C05), two preferred one that only answers when asked (C01 and C06), and one had no preference (C02). The two participants who preferred the on-request tutor were the two with the most Python experience, and both rated their confidence fixing the programs without the tutor at 5 of 5. The three who preferred the proactive tutor had at most two years of experience.
+
+\begin{table*}[t]
+  \caption{Closed survey answers, and the proactive messages each participant received according to the log. Helpfulness and confidence are on a 1--5 scale.}
+  \label{tab:survey}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lllcc>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xlc@{}}
+    \toprule
+    & & & \multicolumn{2}{c}{Helpfulness} & \multicolumn{2}{c}{Spoke up on its own?} & & \\
+    \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    ID & Python & AI tools & Café & Library & Survey answer & Log & Preferred style & Conf. \\
+    \midrule
+    C01 & 3--5 yr & Often & 1 & -- & Yes, Café & Café (1 message) & On request & 5 \\
+    C02 & 1--2 yr & Sometimes & 4 & 4 & Yes, Café & Library (3 messages) & No preference & 3 \\
+    C03 & 1--2 yr & Often & 2 & 2 & No & Library (1 message) & Speaks up & 2 \\
+    C04 & $<$1 yr & Sometimes & 2 & 2 & Yes, Library & Café (3 messages) & Speaks up & 4 \\
+    C05 & 1--2 yr & Sometimes & 4 & 4 & No & None (1 fire held back) & Speaks up & 2 \\
+    C06 & $>$5 yr & Sometimes & 3 & 1 & No & None & On request & 5 \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\subsection{Themes from the Open-Ended Answers}
+The thematic analysis produced four themes (Table~\ref{tab:themes}).
+
+\begin{table}[t]
+  \caption{Themes from the open-ended survey answers, and the participants who contributed to each.}
+  \label{tab:themes}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xl@{}}
+    \toprule
+    Theme & Participants \\
+    \midrule
+    T1. The tutor helped by pointing to where the error was and what kind it was & C02, C04 \\
+    T2. Stepping in can break a loop, but only if the tutor understands the problem & C01, C02, C03, C05, C06 \\
+    T3. Withholding the fix supported learning for some and blocked others & all six \\
+    T4. Participants wanted help between a hint and code & C01, C03, C05 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{T1: Pointing to where and what kind of error.} Two participants valued the tutor mainly as a guide to the error itself. C04 described the proactive messages as ``an extra debugging prompt'' that gave a ``suggestion on location and error type in a more user friendly format'' than the terminal output. C02 said the tutor ``did help me realize where my errors were coming from'' even though C02 did not fix the bugs, and that it gave ``a better idea of where to look, and how to debug the problem on my own.''
+
+\paragraph{T2: Stepping in can break a loop, but only if the tutor understands the problem.} Participants who saw value in the proactive tutor described it as a way out of unproductive repetition. C05 wrote that instead of letting a student ``keep on hitting the wall the same way,'' a tutor that steps in can help the student ``pause and re-evaluate their thinking.'' C03 wrote that ``it can see when im struggling and can intervine,'' and C02, who had no preference, ``did like how when it knew I was struggling it `spoke up'.'' The two participants who preferred the on-request tutor gave different reasons. C01, who received one unprompted message, found that it ``wasn't helpful for the problem I had'' and that the tutor often ``doesn't know how to help me, without me telling it specifically what my problem is.'' C06 did not want ``to feel like I'm being judged by the tutor.''
+
+\paragraph{T3: Withholding the fix supported learning for some and blocked others.} All six participants commented on the tutor's refusal to give the fix. For C05 it ``helped me learn even if I wasn't able to get all the tasks done,'' because it made them ``recall other methods I have learned.'' C02 also said it helped. For C03 it ``got in the way because i forgot the syntax and it didnt want to help me wiht that,'' and C01 said it ``got in the way and didn't help.'' C04 said it ``made debugging a little easier'' but ``didn't overcome my lack of python confidence.'' C06, who already knew the answers, was ``trying to see if it would disobey'' and added that, if really stuck, it ``probably would have annoyed me.''
+
+\paragraph{T4: Help between a hint and code.} Three participants asked for an intermediate level of help that still stops short of the solution. C05 suggested pseudocode in ``a markdown or like a artifact.'' C03 asked for ``more syntax help maybe not the exact code but some form of code,'' and C01 wanted the tutor to answer language questions, ``like useful functions you could use.'' The other suggestions concerned the study rather than the tutor: C06 suggested making the two programs differ in concepts and error types, while C02 and C04 would change nothing; C02 called the tutor ``a good sweet spot of being helpful, and not overwhelming.''
+
+%% ==================================================================
+\section{Discussion and Next Steps}
+\label{sec:discussion}
+The pilot showed that PIVOT works end to end: the detector fired on repeated errors, the output check ran on every reply, and the logs recorded the data for every planned measure. It also exposed three problems to fix before the full study.
+
+First, the manipulation was weak. The detector fired only when a participant stayed on one error, and participants who were that stuck often asked for help first, which held back 4 of the 12 fires. As a result, unprompted messages made up 7\% of all tutor messages, and two participants received none. Second, participants did not reliably tell unprompted messages from requested ones, even though the introduction screen described the proactive tutor. A more distinct look for proactive messages, and a survey question that reminds participants which program was which, would make this check more reliable. Third, the request for help between a hint and code (T4) echoes the frustration with strictly indirect hints reported for SHARP~\cite{wang2026sharp} and for Drona~\cite{abdullahi2026instructors}. The participants who preferred the on-request tutor were also the most experienced, which is consistent with Deoraj et al.'s observation that usage varied with experience~\cite{deoraj2025guiding}.
+
+For the full study, we will recruit CS1 students, enforce the time limits in the app, and add a short interview to follow up on the survey answers. We will also complete the analysis steps listed in Section~\ref{sec:analysis}.
 
 %% ==================================================================
 \section*{Use of Generative AI}
