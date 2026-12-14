@@ -1,0 +1,36 @@
+== Data collected (5.1)
+debugging programs: 11, transfer tasks: 10, runs: 334
+tutor messages: 108, student replies: 67
+
+== How often the tutor spoke up (5.2)
+unprompted messages: 8 of 108 (7%)
+  C01: 1 unprompted, first after 516 s
+  C02: 3 unprompted, first after 129 s
+  C03: 1 unprompted, first after 598 s
+  C04: 3 unprompted, first after 108 s
+  C01 message addressed KeyError at line 8 (seeded bug)
+  C02 message addressed KeyError at line 8 (seeded bug)
+  C02 message addressed SyntaxError at line 22 (error introduced while editing)
+  C02 message addressed TypeError at line 24 (error introduced while editing)
+  C03 message addressed TypeError at line 8 (error introduced while editing)
+  C04 message addressed NameError at line 7 (error introduced while editing)
+  C04 message addressed TypeError at line 7 (error introduced while editing)
+  C04 message addressed KeyError at line 8 (seeded bug)
+unprompted messages about a seeded bug: 3 of 8
+detector fires in proactive programs: 12, held back (student had asked): 4 {'C02': 3, 'C05': 1}
+silent fires in on-request programs: 10 {'C02': 4, 'C03': 2, 'C04': 1, 'C05': 3}
+help-button presses, proactive programs: 19
+help-button presses, on-request programs: 15
+replies replaced by a prewritten question: 5 of 108 {'C01': 1, 'C03': 2, 'C05': 1, 'C06': 1}
+proactive messages dismissed: 1 ['C02']
+
+== Debugging outcomes (5.3), C02-C06
+proactive: median checks 1 of 3, total 6 of 15; median transfer 2; median frustration 60; median time 823 s
+on-request: median checks 0 of 3, total 5 of 15; median transfer 2; median frustration 60; median time 797 s
+time-to-fix, programs after/with proactive: 5 of 15 bugs, median 75 s, range 18-992 s, participants ['C05', 'C06']
+time-to-fix, programs after/with on-request: 4 of 15 bugs, median 128.5 s, range 23-241 s, participants ['C05', 'C06']
+time-to-fix, transfers after/with proactive: 7 of 15 bugs, median 21 s, range 13-250 s, participants ['C04', 'C05', 'C06']
+time-to-fix, transfers after/with on-request: 8 of 15 bugs, median 16 s, range 7-113 s, participants ['C04', 'C05', 'C06']
+
+== Session length (4.5): session start to the end of the last task, survey not included
+C01: 24 min; C02-C06: 15-50 min, median 39

@@ -79,10 +79,13 @@ server/        Express API: /api/hint (agent), /api/log (JSONL), /api/health
 src/           React app: Workspace, TutorPanel, ResearcherPanel, Screens
 src/lib/       Pyodide worker + Python harness, logger, API client
 tests/         node:test suites
+data/          anonymized class-pilot logs (C01-C06)
+analysis/      scripts that reproduce the paper's tables, figure and numbers
 ```
 
-## Not built yet
+## Not built
 
-- Firestore sink (logs are local JSONL for now).
-- Pilot-based tuning of the detector thresholds (3 runs, 180 s), which will be fixed before data collection.
-- Consent form and interview recording, which happen outside the app.
+- A database sink: logs are local JSONL files.
+- Consent and the post-session survey, which happen outside the app.
+
+Known problems, the study data and the analysis scripts are described in the [main README](../README.md).

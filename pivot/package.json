@@ -12,7 +12,9 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --import tsx --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "summary": "node scripts/summarize.mjs"
+    "summary": "node scripts/summarize.mjs",
+    "analysis": "python3 analysis/analyze.py",
+    "rescore": "node --import tsx analysis/rescore.ts"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.2.1",

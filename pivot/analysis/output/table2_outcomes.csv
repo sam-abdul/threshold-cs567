@@ -1,0 +1,8 @@
+participant,sequence,pro_program,pro_checks,pro_time_s,pro_transfer,pro_frustration,req_program,req_checks,req_time_s,req_transfer,req_frustration
+C01,1,Café,3,1442,,,,,,,
+C02,2,Library,0,1030,0,20,Café,0,1057,0,60
+C03,3,Library,0,823,0,95,Café,0,1186,0,90
+C04,4,Café,1,321,2,60,Library,0,669,2,40
+C05,1,Café,2,1156,3,65,Library,2,797,3,65
+C06,2,Library,3,175,3,5,Café,3,519,3,10
+Median C02-C06,,,1,823,2,60,,0,797,2,60

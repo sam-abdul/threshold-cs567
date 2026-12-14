@@ -1,0 +1,12 @@
+participant,condition,program,unprompted,student_started,total,checks_passed
+C01,proactive,Café,1,9,10,3
+C02,proactive,Library,3,11,14,0
+C02,on-request,Café,0,11,11,0
+C03,proactive,Library,1,20,21,0
+C03,on-request,Café,0,14,14,0
+C04,proactive,Café,3,0,3,1
+C04,on-request,Library,0,4,4,0
+C05,proactive,Café,0,12,12,2
+C05,on-request,Library,0,9,9,2
+C06,proactive,Library,0,0,0,3
+C06,on-request,Café,0,10,10,3
