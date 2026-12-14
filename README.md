@@ -145,4 +145,4 @@ Notes on the data:
 
 ## Use of Generative AI
 
-Generative AI (Claude, Anthropic) was used to assist with drafting and editing portions of the paper, including the Related Work section, to identify and verify candidate references, and to format the bibliography and LaTeX source. In the code, Claude Code (Anthropic) was used to help write the analysis scripts in `pivot/analysis/` (`analyze.py` and `rescore.ts`). The author reviewed and revised all AI-assisted text and code, checked each cited work and every reproduced number, and takes full responsibility for the content.
+Generative AI (Claude, Anthropic) was used to assist with drafting and editing portions of the paper, including the Related Work section, to identify and verify candidate references, and to format the bibliography and LaTeX source. In the code, Claude Code (Anthropic) was used to help with debugging and documentation. The author reviewed and revised all AI-assisted text and code, checked each cited work, and takes full responsibility for the content.

@@ -321,7 +321,7 @@ def draw_figure(rows):
                        Patch(facecolor=BLUE, label="After a help request or a reply")],
               loc="lower center", bbox_to_anchor=(0.42, 1.04), ncol=2, frameon=False)
     fig.tight_layout()
-    fig.savefig(OUT / "fig-tutor-messages.pdf")
+    fig.savefig(OUT / "fig-tutor-messages.pdf", metadata={"CreationDate": None})
     fig.savefig(OUT / "fig-tutor-messages.png", dpi=200)
     plt.close(fig)
 
