@@ -1,0 +1,7 @@
+participant,python,ai_tools,helpful_cafe,helpful_library,spoke_up_survey,spoke_up_log,preferred_style,confidence
+C01,3-5 yr,Often,1,--,"Yes, Café",Café (1 message),On request,5
+C02,1-2 yr,Sometimes,4,4,"Yes, Café",Library (3 messages),No preference,3
+C03,1-2 yr,Often,2,2,No,Library (1 message),Speaks up,2
+C04,<1 yr,Sometimes,2,2,"Yes, Library",Café (3 messages),Speaks up,4
+C05,1-2 yr,Sometimes,4,4,No,None (1 fire held back),Speaks up,2
+C06,>5 yr,Sometimes,3,1,No,None,On request,5

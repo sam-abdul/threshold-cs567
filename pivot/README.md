@@ -79,7 +79,7 @@ server/        Express API: /api/hint (agent), /api/log (JSONL), /api/health
 src/           React app: Workspace, TutorPanel, ResearcherPanel, Screens
 src/lib/       Pyodide worker + Python harness, logger, API client
 tests/         node:test suites
-data/          anonymized class-pilot logs (C01-C06)
+data/          anonymized study data: session logs and closed survey answers (C01-C06)
 analysis/      scripts that reproduce the paper's tables, figure and numbers
 ```
 

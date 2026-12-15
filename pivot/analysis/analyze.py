@@ -1,7 +1,8 @@
 """Reproduces the quantitative results of the PIVOT class pilot (paper, Section 5).
 
 Reads the anonymized session logs in pivot/data/class-pilot/C01-C06.jsonl and
-writes, to pivot/analysis/output/:
+the closed survey answers in pivot/data/survey/closed_answers.csv, and writes,
+to pivot/analysis/output/:
 
   table2_outcomes.csv     Table 2: checks passed, time, transfer score and
                           NASA-TLX frustration per participant and condition,
@@ -9,6 +10,8 @@ writes, to pivot/analysis/output/:
   tutor_messages.csv      Figure 1 data: tutor messages per program, split by
                           who started them
   fig-tutor-messages.pdf  Figure 1 (and a .png copy)
+  table3_survey.csv       Table 3: closed survey answers next to the proactive
+                          messages each participant received in the log
   time_to_fix.csv         Time-to-fix for every seeded bug (H2)
   numbers.txt             Every other number reported in Section 5
                           (messages, replies, runs, detector fires, help
@@ -24,6 +27,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data" / "class-pilot"
+SURVEY = HERE.parent / "data" / "survey" / "closed_answers.csv"
 OUT = HERE / "output"
 PIDS = ["C01", "C02", "C03", "C04", "C05", "C06"]
 BOTH = ["C02", "C03", "C04", "C05", "C06"]  # completed both conditions
@@ -167,6 +171,9 @@ def main():
         for r in ttf_rows:
             w.writerow([*r[:5], "" if r[5] is None else r[5]])
 
+    # ---------------- Table 3 ----------------
+    survey_table(logs)
+
     # ---------------- In-text numbers ----------------
     lines = []
     say = lines.append
@@ -258,6 +265,56 @@ def main():
     print_table(table, med)
     print("\n".join(lines))
     print(f"\nWrote {OUT}")
+
+
+SHORT = {
+    "Less than 1 year": "<1 yr", "1-2 years": "1-2 yr", "3-5 years": "3-5 yr", "More than 5 years": ">5 yr",
+    "Yes, in the Café order program": "Yes, Café", "Yes, in the Library late fees program": "Yes, Library",
+    "A tutor that speaks up on its own when I am stuck": "Speaks up",
+    "A tutor that only answers when I ask": "On request",
+}
+
+
+def survey_table(logs):
+    """Table 3: the closed survey answers (data/survey/closed_answers.csv),
+    next to the proactive messages each participant received according to
+    the log. A helpfulness rating for a program the participant did not work
+    on (C01's Library rating) is left out, as in the paper."""
+    with open(SURVEY, encoding="utf-8") as f:
+        answers = list(csv.DictReader(f))
+    rows = []
+    for a in answers:
+        ev = logs[a["participant"]]
+        done = {PROGRAM[t] for t in ("A", "B") if phase_end(ev, t)}
+        pro = [e for e in ev if e["type"] == "hint_shown" and e.get("trigger") == "proactive"]
+        if pro:
+            n = len(pro)
+            log = f"{PROGRAM[pro[0]['taskId']]} ({n} message{'s' if n != 1 else ''})"
+        else:
+            held = sum(1 for e in ev if e["type"] == "detector_fired" and e.get("condition") == "proactive"
+                       and e.get("phase") == "task" and e.get("skipped"))
+            log = f"None ({held} fire held back)" if held else "None"
+        rows.append({
+            "participant": a["participant"],
+            "python": SHORT.get(a["python_experience"], a["python_experience"]),
+            "ai_tools": a["ai_tools"],
+            "helpful_cafe": a["helpful_cafe"] if "Café" in done else "--",
+            "helpful_library": a["helpful_library"] if "Library" in done else "--",
+            "spoke_up_survey": SHORT.get(a["tutor_spoke_up"], a["tutor_spoke_up"]),
+            "spoke_up_log": log,
+            "preferred_style": SHORT.get(a["preferred_style"], a["preferred_style"]),
+            "confidence": a["confidence"],
+        })
+    with open(OUT / "table3_survey.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print("Table 3: closed survey answers, and the proactive messages each participant received according to the log")
+    print(f"{'ID':<5}{'Python':<8}{'AI tools':<11}{'Café':>5}{'Lib.':>5}  {'Survey answer':<14}{'Log':<26}{'Preferred':<15}{'Conf.':>5}")
+    for r in rows:
+        print(f"{r['participant']:<5}{r['python']:<8}{r['ai_tools']:<11}{r['helpful_cafe']:>5}{r['helpful_library']:>5}  "
+              f"{r['spoke_up_survey']:<14}{r['spoke_up_log']:<26}{r['preferred_style']:<15}{r['confidence']:>5}")
+    print()
 
 
 # Lines where each task's seeded bugs raise their error in the starter code

@@ -21,7 +21,7 @@ pivot/                 the PIVOT system (React + Vite front end, Node/Express + 
   shared/              struggle detector, output guardrail, offline tutor, task programs and checks
   tests/               automated tests (node:test)
   scripts/             Pyodide setup and the per-phase summary script
-  data/class-pilot/    the anonymized study data (C01-C06)
+  data/                the anonymized study data: session logs and closed survey answers (C01-C06)
   analysis/            the scripts that produce the tables, figure and numbers in the paper
 main.tex, references.bib, fig-tutor-messages.pdf   paper source
 ```
@@ -122,15 +122,14 @@ npm run rescore                  # re-runs every logged program run (about 1 min
 |---|---|---|
 | `analysis/analyze.py` | `table2_outcomes.csv` | Table 2: checks passed, time, transfer score and NASA-TLX frustration per participant and condition, with the C02-C06 medians |
 | | `fig-tutor-messages.pdf` / `.png`, `tutor_messages.csv` | Figure 1: tutor messages per program, split by who started them |
+| | `table3_survey.csv` | Table 3: closed survey answers, next to the proactive messages each participant received according to the log |
 | | `time_to_fix.csv` | Time-to-fix for every seeded bug (Section 5.3, H2) |
 | | `numbers.txt` | Every other number in Section 5: 108 messages, 8 unprompted, 67 replies, 334 runs, 12 detector fires (4 held back), 10 silent fires, 19 and 15 help presses, 5 prewritten replies, 1 dismissal, first-message times, time-to-fix medians, and session lengths (Section 4.5) |
 | `analysis/rescore.ts` | printed on screen | Section 4.7: re-runs the code of all 334 logged runs against the checks outside the app; all 334 give the logged score |
 
-`analyze.py` also prints Table 2 and all the numbers on screen.
+`analyze.py` also prints Tables 2 and 3 and all the numbers on screen.
 
-**Not produced by a script:**
-- **Table 3 and the survey ratings** come from the anonymous Google Form, which is not in this repository (see below).
-- **Table 4 and the themes** come from a reflexive thematic analysis of the open-ended survey answers (Braun and Clarke). This was done by hand, and the paper describes the steps.
+**Not produced by a script:** Table 4 and the themes come from a reflexive thematic analysis of the open-ended survey answers (Braun and Clarke). This was done by hand, and the paper describes the steps.
 
 ---
 
@@ -140,7 +139,7 @@ npm run rescore                  # re-runs every logged program run (about 1 min
 
 Notes on the data:
 - **C01 is a partial session.** C01 used an earlier one-program version of the protocol: the Café program with the proactive tutor, without a transfer task or the NASA-TLX. Its file records the ID `PILOT1`, the name of that first session before the C-numbering. The analysis takes each participant's ID from the file name.
-- **The survey answers are not included.** They are stored in the anonymous Google Form, under the same participant codes. The closed answers are reported in Table 3 of the paper.
+- **Survey.** `pivot/data/survey/closed_answers.csv` holds the closed answers of the anonymous post-session survey for C01-C06 (experience, AI-tool use, helpfulness ratings, whether the tutor spoke up, timing, preferred style, confidence). Response timestamps and a test response made before the first session are left out. The open-ended answers are not included: they are free-text comments, so they are summarized as themes and short quotes in the paper instead (Section 5.5 and Table 4).
 
 ## Use of Generative AI
 

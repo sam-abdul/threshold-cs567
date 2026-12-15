@@ -1,0 +1,7 @@
+participant,sequence,python_experience,ai_tools,helpful_cafe,helpful_library,tutor_spoke_up,timing,preferred_style,confidence
+C01,1,3-5 years,Often,1,1,"Yes, in the Café order program",About right,A tutor that only answers when I ask,5
+C02,2,1-2 years,Sometimes,4,4,"Yes, in the Café order program",About right,No preference,3
+C03,3,1-2 years,Often,2,2,No,,A tutor that speaks up on its own when I am stuck,2
+C04,4,Less than 1 year,Sometimes,2,2,"Yes, in the Library late fees program",About right,A tutor that speaks up on its own when I am stuck,4
+C05,1,1-2 years,Sometimes,4,4,No,,A tutor that speaks up on its own when I am stuck,2
+C06,2,More than 5 years,Sometimes,3,1,No,,A tutor that only answers when I ask,5
