@@ -141,7 +141,6 @@ npm run rescore                  # re-runs every logged program run (about 1 min
 Notes on the data:
 - **C01 is a partial session.** C01 used an earlier one-program version of the protocol: the Café program with the proactive tutor, without a transfer task or the NASA-TLX. Its file records the ID `PILOT1`, the name of that first session before the C-numbering. The analysis takes each participant's ID from the file name.
 - **The survey answers are not included.** They are stored in the anonymous Google Form, under the same participant codes. The closed answers are reported in Table 3 of the paper.
-- **Only the class pilot is included.** The full study with CS1 students is a separate study under its own Colorado State University IRB protocol (PI Dr. Marcia Moraes), and no data from it is in this repository.
 
 ## Use of Generative AI
 
