@@ -104,7 +104,7 @@ The paper reports descriptive statistics (counts, medians and ranges), not stati
 
 ### What it needs
 
-- **Python 3.9 or newer** with **matplotlib** (`pip install matplotlib`). Run with Python 3.12 and matplotlib 3.9. Everything else is the Python standard library.
+- **Python 3.9 or newer** with **matplotlib** (`pip install matplotlib`). Run with Python 3.12 and matplotlib 3.9. Everything else is the Python standard library. On Windows, use `python` instead of `python3`. If you have more than one Python installed, run the script with the one that has matplotlib.
 - **Node.js** with the packages from `npm install` (for the re-scoring check only).
 
 ### How to run it
@@ -141,7 +141,7 @@ npm run rescore                  # re-runs every logged program run (about 1 min
 Notes on the data:
 - **C01 is a partial session.** C01 used an earlier one-program version of the protocol: the Café program with the proactive tutor, without a transfer task or the NASA-TLX. Its file records the ID `PILOT1`, the name of that first session before the C-numbering. The analysis takes each participant's ID from the file name.
 - **The survey answers are not included.** They are stored in the anonymous Google Form, under the same participant codes. The closed answers are reported in Table 3 of the paper.
-- **IRB data is excluded.** Sessions of the separate IRB study (CSU protocol #8573, PI Dr. Marcia Moraes) are kept out of this repository. That protocol allows data to be shared only in aggregated form.
+- **Only the class pilot is included.** The full study with CS1 students is a separate study under its own Colorado State University IRB protocol (PI Dr. Marcia Moraes), and no data from it is in this repository.
 
 ## Use of Generative AI
 
