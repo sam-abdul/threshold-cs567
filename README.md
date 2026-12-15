@@ -8,7 +8,7 @@ PIVOT (Productive-failure Intervention Via On-time Tutoring) is a tutor for novi
 
 - Final paper (PDF): [CS567-final-paper.pdf](CS567-final-paper.pdf)
 - Paper source: [main.tex](main.tex), [references.bib](references.bib), [fig-tutor-messages.pdf](fig-tutor-messages.pdf); Overleaf (view only): https://www.overleaf.com/read/rdnjthdwrshr#e38de7
-- Demo video of the final system: _added with the final version_
+- Demo video of the final system: https://youtu.be/LX9tdu0_wUc
 - Earlier checkpoints: [Checkpoint 2 paper](CS567-checkpoint-2.pdf), [Checkpoint 7 paper](CS567-checkpoint-7.pdf), [Checkpoint 2 video](https://youtu.be/7FoTJFcG3IY)
 
 ## Repository layout
